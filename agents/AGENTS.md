@@ -31,3 +31,9 @@ Keep this file short. It is loaded into every system prompt; every line costs to
   PRIVATE repo (default: the vault at ~/Documents/Vault, symlinked into ~/.claude/skills).
   Only generic, non-personal tooling may go in a public repo (e.g. dotfiles). Never commit
   personal content or secrets to a public repo.
+
+## Never lose work
+- Any /stow, handoff or wrap-up must (1) file durable facts into the relevant vault note or
+  repo AGENTS.md, and (2) append every undone next step and open decision as a "- [ ]" line
+  under "## Inbox" in ~/Documents/Vault/To-Do.md, naming the session or task. Never leave an
+  action item only in a scratch handoff file. Never copy anything from Vault/Personal/.
