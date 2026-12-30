@@ -8,6 +8,12 @@ local config = wezterm.config_builder()
 -- Conditional logic (the reason config is Lua, not static): detect platform.
 local function is_linux() return wezterm.target_triple:find('linux') ~= nil end
 
+-- Windows: WezTerm runs natively and opens the default WSL distro (tmux and the
+-- whole agent toolkit live inside it; see docs/WINDOWS.md).
+if wezterm.target_triple:find('windows') then
+  config.default_prog = { 'wsl.exe', '--cd', '~' }
+end
+
 -- ---------------------------------------------------------------- font
 config.font = wezterm.font_with_fallback {
   'JetBrainsMono Nerd Font',
