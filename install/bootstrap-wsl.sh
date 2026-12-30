@@ -114,6 +114,9 @@ export NVM_DIR="$HOME/.nvm"
 EOF
 fi
 
+# git hooks are not versioned, so the gitleaks pre-commit guard is copied in from install/hooks/
+install -m 755 "$DF/install/hooks/pre-commit" "$DF/.git/hooks/pre-commit"
+
 echo "== 6. Agent toolkit =="
 npm install -g gh-axi chrome-devtools-axi lavish-axi tasks-axi quota-axi gnhf
 gh-axi setup hooks; chrome-devtools-axi setup hooks; lavish-axi setup hooks

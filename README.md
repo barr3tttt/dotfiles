@@ -67,3 +67,6 @@ lavish-axi · treehouse · no-mistakes · gnhf · firstmate · whisper.cpp dicta
 ## Safety
 Public repo. A `gitleaks` pre-commit hook + strict `.gitignore` keep credentials,
 tokens, ssh keys, and agent state out of history. Never commit secrets.
+Git hooks are not versioned: `install/hooks/pre-commit` is the tracked copy of the
+guard (`bootstrap-wsl.sh` installs it; on any other clone run
+`install -m 755 install/hooks/pre-commit .git/hooks/pre-commit`).

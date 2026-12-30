@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Block commits that contain secrets. Uses gitleaks (protect = staged only).
+set -e
+GL="$(command -v gitleaks || echo "$HOME/.local/bin/gitleaks")"
+if [ ! -x "$GL" ]; then
+  echo "WARNING: gitleaks not found; skipping secret scan (install gitleaks!)" >&2
+  exit 0
+fi
+echo "gitleaks: scanning staged changes..."
+if ! "$GL" git --staged --no-banner -c .gitleaks.toml; then
+  echo "" >&2
+  echo "COMMIT BLOCKED: gitleaks detected potential secrets above." >&2
+  echo "If this is a false positive, add an allowlist entry to .gitleaks.toml." >&2
+  exit 1
+fi
+echo "gitleaks: clean."
