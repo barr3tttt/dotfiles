@@ -15,8 +15,8 @@ tool). Public repo: no personal content, hosts, or secrets belong here.
 - `wezterm/` - wezterm.lua (Dracula, mac palette)
 - `nvim-overrides/` - LazyVim overrides
 - `agents/`, `skills/`, `claude/`, `config/` - agent tooling and shared config
-- `install/`, `scripts/`, `mac/`, `pi/` - setup scripts and per-machine bits
-- `docs/` - tool guides (FIRSTMATE, LAVISH, VOICE, ...)
+- `install/`, `scripts/`, `mac/`, `pi/` - setup scripts and per-machine bits (`bootstrap.sh` Fedora, `bootstrap-wsl.sh` Ubuntu/WSL2)
+- `docs/` - tool guides (FIRSTMATE, LAVISH, VOICE, WINDOWS, ...)
 
 ## Terminology
 - "AXI" - agent-ergonomic CLI wrappers (gh-axi, lavish-axi, chrome-devtools-axi)

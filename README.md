@@ -16,10 +16,10 @@ blesh/     -> ~/.blerc                  ble.sh line editor: Dracula faces
 bat/       -> ~/.config/bat/            bat config (Dracula; rose-pine tmTheme kept)
 git/       -> ~/.config/git/            delta pager gitconfig include
 btop/      -> ~/.config/btop/themes/    btop themes (dracula built-in active)
-agents/    -> ~/.config/agents/         AGENTS.md (agent-agnostic memory, ~27 lines)
+agents/    -> ~/.config/agents/         AGENTS.md (agent-agnostic memory; symlinked by install/, not stowed)
 scripts/   -> ~/.local/bin/             helper scripts + shims
 voice/     -> ~/.local/bin/             Whisper push-to-talk dictation
-claude/    -> ~/.claude/                Claude Code settings.json + status line
+claude/    -> ~/.claude/                Claude Code settings.json + status line (symlinked by install/, not stowed)
 nvim-overrides/                          tracked copies of LazyVim customizations
 install/                                 setup scripts (per phase)
 mac/       -> ~ (macOS host)             macOS: WezTerm (Dracula) + tmux + zsh + starship
@@ -35,8 +35,17 @@ git clone https://github.com/barr3tttt/dotfiles ~/dotfiles
 cd ~/dotfiles
 bash install/bootstrap.sh        # installs tools (see script for sudo steps)
 bash install/terminal-color.sh   # color stack: ble.sh, delta, vivid, themes
-stow wezterm tmux bash starship agents scripts voice blesh bat git btop  # Linux "Ship"
+stow wezterm tmux bash starship scripts voice blesh bat git btop  # Linux "Ship"
 ```
+
+### Windows (WSL2 Ubuntu)
+```bash
+# in an admin PowerShell first: wsl --install   (then reboot and open Ubuntu)
+git clone https://github.com/barr3tttt/dotfiles ~/dotfiles
+bash ~/dotfiles/install/bootstrap-wsl.sh   # apt + nvm + AXI tools + Claude Code + stow
+```
+Why WSL2 rather than native Windows, `.wslconfig` tuning and pitfalls:
+[`docs/WINDOWS.md`](docs/WINDOWS.md).
 
 ### macOS host
 ```bash
